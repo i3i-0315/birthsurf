@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>BirthSurf · 同八字查询</title><meta name="birthsurf-terms" content="fddd47d0528018d7a706528011f022ab071892a4233c9922ae0f9a81cd98cf3f"><meta name="referrer" content="no-referrer"><link rel="icon" href="favicon.ico"><link rel="stylesheet" href="styles.css"></head><body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg"><defs>
+<linearGradient id="logo-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#f0efe9"/></linearGradient>
+<linearGradient id="logo-ink" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2c2c28"/><stop offset="100%" stop-color="#181816"/></linearGradient>
+<linearGradient id="logo-red" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#e65a46"/><stop offset="100%" stop-color="#c54130"/></linearGradient>
+<symbol id="glyph-logo" viewBox="0 0 100 100">
+  <g stroke="none">
+    <rect x="3" y="3" width="94" height="94" rx="23" fill="url(#logo-bg)" stroke="#dad9d0" stroke-width="2.2"/>
+    <rect x="22.8" y="40.0" width="8.8" height="25.6" rx="4.4" fill="url(#logo-ink)"/>
+    <rect x="38.0" y="27.6" width="8.8" height="34.8" rx="4.4" fill="url(#logo-ink)"/>
+    <circle cx="57.6" cy="32.4" r="4.8" fill="url(#logo-red)"/>
+    <rect x="53.2" y="41.2" width="8.8" height="31.2" rx="4.4" fill="url(#logo-ink)"/>
+    <rect x="68.4" y="35.0" width="8.8" height="27.2" rx="4.4" fill="url(#logo-ink)"/>
+  </g>
+</symbol>
+<symbol id="glyph-lookup" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.7"/><path d="m16 16 4.5 4.5"/></symbol>
+<symbol id="glyph-base" viewBox="0 0 24 24"><ellipse cx="12" cy="5.7" rx="7.7" ry="3.2"/><path d="M4.3 5.7v12.4c0 4.3 15.4 4.3 15.4 0V5.7M4.3 12c0 4.2 15.4 4.2 15.4 0"/></symbol>
+<symbol id="glyph-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="16" rx="3"/><path d="M7.6 3v4m8.8-4v4M4 11h16"/></symbol>
+<symbol id="glyph-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="2.5"/><path d="M12 4v16M4 12h16"/></symbol>
+<symbol id="glyph-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M12 7v5l3.3 2"/></symbol>
+<symbol id="glyph-book" viewBox="0 0 24 24"><path d="M12 6c-3-2-6-2.5-9-1v14c3-1.5 6-1 9 1 3-2 6-2.5 9-1V5c-3-1.5-6-1-9 1zm0 0v14"/></symbol>
+<symbol id="glyph-right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="glyph-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+<symbol id="glyph-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2.5"/><path d="M15.5 5.5V5A2 2 0 0 0 13.5 3h-8A2.5 2.5 0 0 0 3 5.5v8a2 2 0 0 0 2 2h.5"/></symbol>
+<symbol id="glyph-out" viewBox="0 0 24 24"><path d="M5 19 19 5M7 5h12v12"/></symbol>
+<symbol id="glyph-layers" viewBox="0 0 24 24"><path d="m3 8 9-5 9 5-9 5-9-5Zm0 5 9 5 9-5m-18 5 9 5 9-5"/></symbol>
+<symbol id="glyph-sync" viewBox="0 0 24 24"><path d="M20 10a8 8 0 0 0-14-4L3 9m0-6v6h6m-5 5a8 8 0 0 0 14 4l3-3m0 6v-6h-6"/></symbol>
+<symbol id="glyph-upload" viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M4 15v5h16v-5"/></symbol>
+<symbol id="glyph-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+</defs></svg>
+<main id="agreement" class="agreement-screen"  aria-labelledby="agreement-title">
+  <div class="agreement-card">
+    <header class="agreement-head">
+      <div class="agreement-brand"><svg aria-hidden="true"><use href="#glyph-logo"/></svg>BirthSurf</div>
+      <h1 id="agreement-title" tabindex="-1">用户协议与免责声明</h1>
+    </header>
+    <section class="agreement-body" aria-label="协议正文" tabindex="0"><p class="agreement-date">更新于 2026 年 12 月 4 日</p>
+<h2>用途与查询结果</h2>
+<p>BirthSurf 供个人学习传统历法、对照四柱资料使用。匹配结果只表示两条记录的年、月、日、时四柱相同。请勿据此判断一个人的身份、健康、能力或未来，也请勿以此作出医疗、投资或用人决定。</p>
+<h2>资料来源与准确性</h2>
+<p>库中资料来自公开评论、配图及用户导入。发帖人可能在举例或转述他人的情况，配图文字也可能识别有误。引用前请核对原评论、人物归属和识别说明。</p>
+<h2>隐私与资料使用</h2>
+<p>昵称、主页和原评论链接供核对出处使用。请尊重当事人的隐私和原作者的权利。请勿追查真实身份、骚扰他人，或擅自汇总、传播他人的个人信息。导入资料前，请确认你有权使用其中的内容。</p>
+<h2>本地存储与外部链接</h2>
+<p>匹配和 CSV 导入在当前浏览器中完成。本站由 GitHub Pages 托管。查询时，浏览器会向站点请求所需的资料分片。你自行导入的 CSV 不会上传。最近查询与导入内容保存在当前浏览器，清理站点数据会将其删除。使用“一键复制”会将所选记录写入系统剪贴板。打开原评论时，浏览器会访问对应的第三方平台。</p>
+<h2>使用者责任</h2>
+<p>使用者应对自己导入、复制、传播资料以及依据查询结果作出的决定负责。因使用者违法违规、违反本协议、侵害他人权益或误用查询结果造成的一切后果，均由使用者依法自行承担。</p>
+</section>
+    <footer class="agreement-foot">
+      <p id="agreement-error" class="error" role="alert" hidden></p>
+      <div id="agreement-actions">
+        <p>使用前请阅读并同意本协议。</p>
+        <div class="agreement-buttons"><button id="decline" class="secondary" disabled>不同意并退出</button><button id="accept" class="primary" disabled>同意并继续</button></div>
+      </div>
+      <button id="agreement-back" class="secondary" hidden>返回工作台</button>
+    </footer>
+  </div>
+</main>
+<main id="declined" class="agreement-screen" hidden><div class="declined-card"><h1>已退出查询</h1><p>你可以关闭此页，或重新阅读用户协议。</p><button class="secondary" id="read-again">重新阅读协议</button></div></main>
+<div class="shell" hidden>
+<aside>
+  <div class="brand"><svg><use href="#glyph-logo"/></svg><div><strong>BirthSurf</strong><small>同八字资料库</small></div></div>
+  <div class="nav-group">工作台</div><nav><button class="nav active" data-view="query"><i data-i="lookup"></i>同八字查询</button><button class="nav" data-view="data"><i data-i="base"></i>数据管理</button></nav>
+  <div class="nav-group recent-title">最近查询</div><div id="recent"><p class="aside-hint">尚无查询记录</p></div>
+  <div class="aside-foot"><button id="rules" class="rule-link"><i data-i="book"></i>历法说明</button><button id="review-agreement" class="rule-link"><i data-i="layers"></i>用户协议与免责声明</button><div class="local"><span class="dot"></span>当前资料库<span id="local-state">连接中</span></div></div>
+</aside>
+<main><header class="bar"><div><span>工作台</span><i data-i="right"></i><b id="crumb">同八字查询</b></div><span class="tz"><i data-i="clock"></i> 北京标准时间 <b>UTC+8</b></span></header>
+<div class="scroll"><section id="query-view" class="page">
+  <div class="page-head"><div><h1>同八字查询</h1><p>输入出生日期或四柱，在已收录的命盘中查找相同八字。</p></div></div>
+  <div class="workbench"><form id="query-form" class="query-card">
+    <div class="segment" aria-label="查询方式"><button type="button" data-mode="date" class="chosen" aria-pressed="true"><i data-i="calendar"></i>公历日期</button><button type="button" data-mode="chart" aria-pressed="false"><i data-i="grid"></i>八字四柱</button></div>
+    <div id="date-fields" class="fields"><label>出生日期<input id="date" type="date" min="1980-01-01" max="2026-12-31" required></label><label><span>出生时间 <small>选填</small></span><input id="time" type="time" step="1" aria-label="出生时间"></label></div>
+    <fieldset id="chart-fields" disabled hidden aria-label="八字四柱">
+      <div class="chart-entry" role="radiogroup" aria-label="四柱输入方式">
+        <label><input type="radio" name="chart-entry" value="grid" checked>八格选填</label>
+        <label><input type="radio" name="chart-entry" value="text">直接输入</label>
+      </div>
+      <fieldset id="grid-fields" aria-label="逐格选填">
+        <div class="chart-grid"><div class="grid-axis" aria-hidden="true"><span></span><small>天干</small><small>地支</small></div></div>
+        <div id="chart-options" role="listbox" aria-label="可选干支" hidden></div>
+      </fieldset>
+      <label id="direct-field" hidden>年柱 / 月柱 / 日柱 / 时柱
+        <input id="chart-text" type="text" required disabled autocomplete="off" spellcheck="false" placeholder="例如  甲申 丙寅 癸丑 壬戌">
+      </label>
+    </fieldset>
+    <p id="field-hint" class="hint">仅填日期可查看当天各时段的匹配记录。</p>
+    <div class="form-foot"><button id="submit" class="primary" type="submit"><i data-i="lookup"></i>查询同八字</button></div>
+    <p id="error" class="error" role="alert" hidden></p>
+  </form>
+  <div class="board"><div class="board-head"><span id="board-title">示例四柱</span><i data-i="grid"></i></div><div id="pillars" class="pillars"></div><div class="board-foot" id="board-note">查询后显示本次排盘</div></div></div>
+  <section id="intervals" hidden><div class="interval-head"><label for="span-select">当日时段</label><span>区间含起点、不含终点</span></div><select id="span-select"></select></section>
+  <div class="section-heading"><div><i data-i="layers"></i><h2 id="results-heading">匹配记录</h2><span id="match-count" class="count" hidden></span><small id="match-accounts" class="accounts" hidden></small></div></div>
+  <div id="results" aria-live="polite"></div>
+</section>
+<section id="data-view" class="page" hidden><div class="page-head"><div><h1>数据管理</h1><p>查看本地收录情况，或将新整理的命盘加入查询库。</p></div></div>
+  <div class="metrics"><div><small>可查询记录</small><strong id="n-total">—</strong></div><div><small>不同八字</small><strong id="n-charts">—</strong></div><div><small id="evidence-label">资料凭据</small><strong id="n-import">—</strong></div></div>
+  <div class="section-heading"><div><h2>资料来源</h2></div><button id="sync" class="secondary" hidden><i data-i="sync"></i>刷新整理库</button></div>
+  <div id="sources" class="source-list"></div><p class="hint" id="sync-time"></p>
+  <section class="import-box"><div><h2>追加 CSV 数据</h2><p>追加内容仅保存在当前浏览器。可填写完整四柱，或公历出生日期和时刻。</p></div>
+  <div class="import-actions"><button id="template" class="secondary">下载空白模板</button><button id="import" class="primary"><i data-i="upload"></i>导入 CSV</button></div></section>
+  <p class="hint">支持 UTF-8 编码。昵称、UID、评论ID、视频BV号、人物归属和备注均可选。</p><p class="hint" id="import-time"></p>
+  <p id="data-message" class="message" role="status" hidden></p>
+</section></div></main></div>
+<dialog id="dialog"><div class="dialog-head"><h2 id="dialog-title"></h2><button aria-label="关闭" id="dismiss" class="icon"><i data-i="close"></i></button></div><div id="dialog-content"></div></dialog>
+<script src="data/manifest.js"></script><script src="site.js"></script></body></html>
