@@ -227,12 +227,15 @@ window.birthSurfHash=async function(values){
         const video="https://www.bilibili.com/video/"+r.bv+"/";
         return /^[1-9][0-9]*$/.test(r.rid||"")?video+"#reply"+r.rid:commentOnly?"":video;
     }
+    function profileUrl(uid){
+        return /^[1-9][0-9]*$/.test(uid)?"https://space.bilibili.com/"+uid:"";
+    }
     async function copyItems(chart,items){
         const sorted=[...items].sort((a,b)=>(a.kind==="imported")-(b.kind==="imported"));
-        const uid=(sorted.find(r=>/^[1-9][0-9]*$/.test(r.uid))||{}).uid;
+        const uid=(sorted.find(r=>profileUrl(r.uid))||{}).uid;
         const name=(sorted.find(r=>r.name&&(!uid||r.uid===uid))||sorted.find(r=>r.name&&!r.uid)||{}).name;
         const comment=sorted.map(r=>sourceUrl(r,true)).find(Boolean);
-        const text="八字："+label(chart)+"\n名称："+(name||"未提供")+"\n主页链接："+(uid?"https://space.bilibili.com/"+uid:"未提供")+"\n原评论链接："+(comment||"未提供");
+        const text="八字："+label(chart)+"\n名称："+(name||"未提供")+"\n主页链接："+(profileUrl(uid)||"未提供")+"\n原评论链接："+(comment||"未提供");
         if(navigator.clipboard&&window.isSecureContext){
             try{await navigator.clipboard.writeText(text);return;}catch(_){}
         }
@@ -328,7 +331,7 @@ window.birthSurfHash=async function(values){
             }catch(e){return {ok:false,error:e.message||"操作未完成，请重试。"};}
         };
     }
-    window.birthSurfWeb={api,copyItems,sourceUrl};
+    window.birthSurfWeb={api,copyItems,sourceUrl,profileUrl};
     document.getElementById("read-again").onclick=()=>{
         document.getElementById("declined").hidden=true;
         document.getElementById("agreement").hidden=false;
@@ -633,6 +636,9 @@ function modal(title,html){
     $("#dialog-title").textContent=title;$("#dialog-content").innerHTML=html;
     if(!$("#dialog").open)$("#dialog").showModal();$("#dialog").scrollTop=0;
 }
+function proofLink(url,label){
+    return url?'<a class="secondary" target="_blank" rel="noopener noreferrer" href="'+escapeHTML(url)+'">'+label+'</a>':"";
+}
 async function showDetails(chart,subject){
     const token=++state.detailSeq;
     try{
@@ -640,9 +646,9 @@ async function showDetails(chart,subject){
         if(state.detailSeq!==token)return;
         const blocks=items.map((e,i)=>{
             const linkLabel=e.rid?"打开原评论":"打开来源视频";
-            const url=window.birthSurfWeb && window.birthSurfWeb.sourceUrl(e);
-            const link=url?'<a class="secondary" target="_blank" rel="noopener noreferrer" href="'+escapeHTML(url)+'">'+linkLabel+'</a>':
-                (!window.birthSurfWeb && e.bv?'<button class="secondary" data-proof="'+i+'">'+linkLabel+'</button>':"");
+            const web=window.birthSurfWeb;
+            const link=web?proofLink(web.sourceUrl(e),linkLabel)+proofLink(web.profileUrl(e.uid),"打开该用户主页"):
+                (e.bv?'<button class="secondary" data-proof="'+i+'">'+linkLabel+'</button>':"");
             return '<article class="proof"><h3>'+escapeHTML(state.stats.labels[e.kind])+' · '+escapeHTML(e.method)+'</h3><small>'+escapeHTML(e.name||"未署名")+'　'+escapeHTML(e.uid?"UID "+e.uid:"")+'　归属：'+escapeHTML(e.role||"未说明")+'</small>'+(e.note?'<p>'+escapeHTML(e.note)+'</p>':"")+'<small>'+escapeHTML([e.bv,e.rid?"评论 "+e.rid:""].filter(Boolean).join("　"))+'</small>'+link+'</article>';
         });
         if(!items.length)throw Error("这条记录已更新，请重新查询。");
